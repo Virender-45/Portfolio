@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <form onsubmit="return addData()">
+            <label>Name</label>
+            <input type="text" id="name" placeholder="Enter name">
+            <label>Roll No.</label>
+            <input type="number" id="roll" placeholder="Enter roll no">
+            <label>Select Course</label>
+            <select id="course">
+                <option>BCA</option>
+                <option>MCA</option>
+                <option>BA</option>
+                <option>MBA</option>
+            </select>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+    <div class="container">
+        <table>
+            <thead>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Course</th>
+                <th>Actions</th>
+            </thead>
+            <tbody id="tableId">
+
+                <td><button type="submit">Edit</button>
+                    <button type="submit">delete</button>
+                </td>
+            </tbody>
+        </table>
+    </div>
+
+
+
+    <script>
+        function addData() {
+
+            let name = document.getElementById("name").value;
+            let roll = document.getElementById("roll").value;
+            let course = document.getElementById("course").value;
+
+            let a = "<tr><td>" + name + "</td><td>" + roll + "</td><td>" + course + "</td></tr>";
+
+            // for()
+            // if(roll.value == ){}
+
+            document.getElementById("tableId").innerHTML += a;
+            return false;
+        }
+    </script>
+</body>
+
+</html>
