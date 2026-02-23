@@ -1,114 +1,121 @@
 /* Google font */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
 }
 
-body{
-    background: linear-gradient(135deg,#4facfe,#00f2fe);
-    min-height:100vh;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:30px;
+body {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
 }
 
 /* Card containers */
-.container{
-    background:white;
-    padding:30px 35px;
-    border-radius:15px;
-    width:30%;
-    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+.container {
+    background: white;
+    padding: 30px 35px;
+    border-radius: 15px;
+    width: 40%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
 /* Form styling */
-form{
-    display:flex;
-    flex-direction:column;
+form {
+    display: flex;
+    flex-direction: column;
 }
 
-label{
-    font-weight:500;
-    margin-top:12px;
-    margin-bottom:5px;
-    color:#333;
+label {
+    font-weight: 500;
+    margin-top: 12px;
+    margin-bottom: 5px;
+    color: #333;
 }
 
-input, select{
-    padding:10px;
-    border-radius:8px;
-    border:1px solid #ccc;
-    font-size:15px;
-    transition:0.3s;
+input,
+select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: 0.3s;
 }
 
-input:focus, select:focus{
-    outline:none;
-    border-color:#4facfe;
-    box-shadow:0 0 5px rgba(79,172,254,0.5);
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #4facfe;
+    box-shadow: 0 0 5px rgba(79, 172, 254, 0.5);
 }
 
 /* Button */
-button{
-    margin-top:18px;
-    padding:11px;
-    border:none;
-    border-radius:8px;
-    background:linear-gradient(135deg,#4facfe,#00c6ff);
-    color:white;
-    font-size:16px;
-    font-weight:600;
-    cursor:pointer;
-    transition:0.3s;
+button {
+    margin-top: 18px;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4facfe, #00c6ff);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-button:hover{
-    transform:scale(1.05);
-    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 /* Table styling */
-table{
-    width:100%;
-    border-collapse:collapse;
-    text-align:center;
-    overflow:hidden;
-    border-radius:10px;
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
-thead{
-    background:#4facfe;
-    color:white;
+thead {
+    background: #4facfe;
+    color: white;
 }
 
-th{
-    padding:12px;
-    font-weight:600;
+th {
+    padding: 12px;
+    font-weight: 600;
 }
 
-td{
-    padding:10px;
-    border-bottom:1px solid #eee;
+td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
 }
 
-tbody tr:nth-child(even){
-    background:#f7f9fc;
+tbody tr:nth-child(even) {
+    background: #f7f9fc;
 }
 
-tbody tr:hover{
-    background:#eaf4ff;
-    transition:0.3s;
+tbody tr:hover {
+    background: #eaf4ff;
+    transition: 0.3s;
 }
 
 /* Responsive */
-@media(max-width:400px){
-    .container{
-        width:90%;
+@media(max-width:400px) {
+    .container {
+        width: 90%;
     }
+}
+
+.gendiv {
+    display: flex;
+    justify-content: space-around;
 }
