@@ -52,7 +52,7 @@
                     </label>
                 </div>
             </div>
-            <button type="submit">Add</button>
+            <button type="submit" id="submitBtn">Add</button>
         </form>
     </div>
     <div class="container">
@@ -102,6 +102,16 @@
             let gender = genderRadio.value;
             let table = document.getElementById("tableId");
 
+            for (let i = 0; i < table.rows.length; i++) {
+                let existingRoll = table.rows[i].cells[1].innerHTML;
+
+                if (selectedRow == table.rows[i]) continue;
+
+                if (existingRoll === roll) {
+                    alert("This Roll Number already exists!");
+                    return false;
+                }
+            }
             // to update
             if (selectedRow != null) {
                 selectedRow.cells[0].innerHTML = name;
@@ -126,6 +136,7 @@
             }
 
             document.getElementById("formTitle").innerText = "Add Data";
+            document.getElementById("submitBtn").innerText = "Add";
 
             document.querySelector("form").reset();
             return false;
@@ -149,6 +160,9 @@
             document.querySelector(`input[name="gender"][value="${genderValue}"]`).checked = true;
 
             document.getElementById("formTitle").innerText = "Edit Data";
+
+            // 🔥 Change button text
+            document.getElementById("submitBtn").innerText = "Save";
         }
 
     </script>
