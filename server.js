@@ -1,17 +1,29 @@
 const http = require("http");
+const fs = require("fs");
+const path = require("path");
 
 const server = http.createServer((req, res) => {
-    res.writeHead(200, { "Content-Type": "text/html" });
 
-    if (req.url === "/") {
-        res.write("<h1>Home Page</h1>");
-        res.end();
+    let filePath = "./" + (req.url === "/" ? "index.html" : req.url);
+
+    const extname = path.extname(filePath);
+
+    let contentType = "text/html";
+
+    if (extname === ".css") {
+        contentType = "text/css";
     }
 
-    else {
-        res.write("<h1>404 Page Not Found</h1>");
-        res.end();
-    }
+    fs.readFile(filePath, (err, content) => {
+        if (err) {
+            res.writeHead(404);
+            res.end("404 - File Not Found");
+        } else {
+            res.writeHead(200, { "Content-Type": contentType });
+            res.end(content);
+        }
+    });
+
 });
 
 server.listen(3000, () => {
