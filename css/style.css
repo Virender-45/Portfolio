@@ -26,10 +26,9 @@
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    /* important for gradient */
 }
 
-/* BIG V BACKGROUND */
+
 .hero-image::before {
     content: "V";
     position: absolute;
@@ -40,7 +39,7 @@
     z-index: 1;
 }
 
-/* PERSON IMAGE */
+/* MY IMAGE */
 .hero-image img {
     position: relative;
     z-index: 2;
@@ -301,4 +300,27 @@ button:hover {
 #formMsg {
     margin-top: 10px;
     font-weight: bold;
+}
+
+.education {
+    width: 40%;
+}
+
+.edu-inner-box {
+    display: flex;
+}
+
+.edu-det {
+    padding: 0px 20px;
+}
+
+.edu-time {
+    width: 20%;
+}
+
+.edu-inner-box p {
+    margin: 0px;
+    line-height: 30px;
+    font-weight: bold;
+    font-size: 18px;
 }
