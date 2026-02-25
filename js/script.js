@@ -16,8 +16,8 @@
    1. HAMBURGER MENU
    ---------------------------------------------------------------- */
 const hamburger = document.getElementById('hamburger');
-const mainNav   = document.getElementById('mainNav');
-const backdrop  = document.getElementById('navBackdrop');
+const mainNav = document.getElementById('mainNav');
+const backdrop = document.getElementById('navBackdrop');
 
 function openMenu() {
     hamburger.classList.add('open');
@@ -48,10 +48,10 @@ mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', clo
 document.getElementById("contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
 
-    const name    = document.getElementById("name").value.trim();
-    const email   = document.getElementById("email").value.trim();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
     const message = document.getElementById("message").value.trim();
-    const msg     = document.getElementById("formMsg");
+    const msg = document.getElementById("formMsg");
 
     if (name.length < 3) {
         showFormMsg(msg, "⚠ Name must be at least 3 characters.", "error");
@@ -84,7 +84,7 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
 
 function showFormMsg(el, text, type) {
     el.textContent = text;
-    el.className   = 'form-msg ' + type;
+    el.className = 'form-msg ' + type;
 }
 
 function shake(el) {
@@ -96,11 +96,11 @@ function shake(el) {
 /* ----------------------------------------------------------------
    3. TYPING EFFECT — hero role
    ---------------------------------------------------------------- */
-const roles       = ["Software Developer", "Web Developer", "MCA Student", "Problem Solver"];
-let   roleIndex   = 0;
-let   charIndex   = 0;
-let   isDeleting  = false;
-const roleEl      = document.querySelector('.hero-role');
+const roles = ["Software Developer", "Web Developer", "MCA Student", "Problem Solver"];
+let roleIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+const roleEl = document.querySelector('.hero-role');
 
 function typeRole() {
     if (!roleEl) return;
@@ -115,12 +115,12 @@ function typeRole() {
     let delay = isDeleting ? 60 : 110;
 
     if (!isDeleting && charIndex === current.length + 1) {
-        delay      = 1800;
+        delay = 1800;
         isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
         isDeleting = false;
-        roleIndex  = (roleIndex + 1) % roles.length;
-        delay      = 400;
+        roleIndex = (roleIndex + 1) % roles.length;
+        delay = 400;
     }
 
     setTimeout(typeRole, delay);
@@ -158,22 +158,28 @@ animatedEls.forEach(el => scrollObserver.observe(el));
 /* ----------------------------------------------------------------
    5. ANIMATED SKILL BARS
    ---------------------------------------------------------------- */
-const skillFills   = document.querySelectorAll('.skill-fill');
+const skillFills = document.querySelectorAll('.skill-fill');
 const skillObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            const fill   = entry.target;
-            const target = fill.style.width;   // stored inline
+            const fill = entry.target;
+            // Animate from 0 to the saved target width
             fill.style.width = '0%';
-            setTimeout(() => { fill.style.width = target; }, 100);
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    fill.style.width = fill.dataset.width;
+                });
+            });
             skillObserver.unobserve(fill);
         }
     });
-}, { threshold: 0.3 });
+}, { threshold: 0.2 });
 
+// Save target widths from inline style BEFORE any CSS can override them
 skillFills.forEach(fill => {
-    const original = fill.style.width;
-    fill.dataset.width = original;
+    // Read the inline width set in HTML (e.g. "90%")
+    const inlineWidth = fill.getAttribute('style').match(/width\s*:\s*([^;]+)/);
+    fill.dataset.width = inlineWidth ? inlineWidth[1].trim() : '0%';
     fill.style.width = '0%';
     skillObserver.observe(fill);
 });
@@ -182,8 +188,8 @@ skillFills.forEach(fill => {
 /* ----------------------------------------------------------------
    6. ACTIVE NAV LINK ON SCROLL
    ---------------------------------------------------------------- */
-const sections  = document.querySelectorAll('section[id]');
-const navLinks  = document.querySelectorAll('.nav a, .footer-nav a');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav a, .footer-nav a');
 
 const navObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
@@ -205,9 +211,9 @@ sections.forEach(sec => navObserver.observe(sec));
    7. SCROLL-TO-TOP BUTTON
    ---------------------------------------------------------------- */
 const topBtn = document.createElement('button');
-topBtn.id        = 'scrollTopBtn';
+topBtn.id = 'scrollTopBtn';
 topBtn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
-topBtn.title     = 'Back to top';
+topBtn.title = 'Back to top';
 document.body.appendChild(topBtn);
 
 window.addEventListener('scroll', () => {
@@ -222,12 +228,12 @@ topBtn.addEventListener('click', () => {
 /* ----------------------------------------------------------------
    8. LIVE CHARACTER COUNTER (message textarea)
    ---------------------------------------------------------------- */
-const textarea  = document.getElementById('message');
-const maxChars  = 500;
+const textarea = document.getElementById('message');
+const maxChars = 500;
 
 if (textarea) {
     const counter = document.createElement('div');
-    counter.id    = 'charCounter';
+    counter.id = 'charCounter';
     counter.textContent = `0 / ${maxChars}`;
     textarea.parentNode.appendChild(counter);
 
@@ -250,8 +256,8 @@ function updateCharCount(len) {
    9. DARK MODE TOGGLE
    ---------------------------------------------------------------- */
 const darkBtn = document.createElement('button');
-darkBtn.id        = 'darkModeBtn';
-darkBtn.title     = 'Toggle dark mode';
+darkBtn.id = 'darkModeBtn';
+darkBtn.title = 'Toggle dark mode';
 darkBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
 document.body.appendChild(darkBtn);
 
