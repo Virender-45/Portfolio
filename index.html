@@ -4,167 +4,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 
 <body>
 
-    <div class="container">
-        <h2 id="formTitle">Add Data</h2>
-        <form onsubmit="return addData()">
-            <div class="field">
-                <label>Name</label>
-                <input type="text" id="name" placeholder="Enter name">
-            </div>
-            <div class="field">
-                <label>Roll No.</label>
-                <input type="number" id="roll" placeholder="Enter roll no">
-            </div>
-            <div class="field">
-                <label>Confirm Roll No.</label>
-                <input type="number" id="confirmRoll" placeholder="Confirm roll no">
-            </div>
-            <div class="field">
-                <label>Date of Birth:</label>
-                <input type="date" id="dob" name="dob" required>
-            </div>
-            <div class="field">
-                <label>Select Course</label>
-                <select id="course">
-                    <option>BCA</option>
-                    <option>MCA</option>
-                    <option>BA</option>
-                    <option>MBA</option>
-                </select>
-            </div>
-            <div class="field">
-                <label>Gender</label>
-                <div class="gendiv">
-                    <label>
-                        <input type="radio" name="gender" value="Male"> Male
-                    </label>
-                    <label>
-                        <input type="radio" name="gender" value="Female"> Female
-                    </label>
-                    <label>
-                        <input type="radio" name="gender" value="Other"> Other
-                    </label>
+    <section> <!--Hero Section-->
+        <div class="container">
+            <div class="hero">
+                <div class="hero-image">
+                    <img src="images/me.png" alt="Me">
+                </div>
+                <div class="hero-name">
+                    <div class="name-box">
+                        <h1>Virender Singh</h1>
+                        <div class="underline"></div>
+                    </div>
+                    <section class="hero-dis">
+                        <div class="main-header">
+                            <span class="star"></span>
+                            <h2>ABOUT ME</h2>
+                        </div>
+
+                        <p>
+                            I’m <strong>Virender Singh</strong>, a passionate web developer focused on
+                            creating clean, responsive, and user-friendly web experiences.
+                            I enjoy turning ideas into functional interfaces that feel intuitive
+                            and visually balanced.
+                        </p>
+
+                        <p>
+                            For me, great development isn’t just about writing code —
+                            it’s about building solutions that are efficient, purposeful,
+                            and human-centered.
+                        </p>
+
+                        <div class="bottom-line"></div>
+                    </section>
+
                 </div>
             </div>
-            <button type="submit" id="submitBtn">Add</button>
+        </div>
+    </section>
+
+    <section> <!-- contact and experience Section-->
+        <div class="container">
+            <div class="details1-section">
+                <div class="contact">
+                    <div class="main-header">
+                        <span class="star"></span>
+                        <h2>Contact</h2>
+                    </div>
+                    <div class="det">
+                        <i class="fa-solid fa-calendar"></i>
+                        <p>02/06/2004</p>
+                    </div>
+
+                    <div class="det">
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:45virendersingh@example.com">45virendersingh@gmail.com</a>
+                    </div>
+                    <div class="det">
+                        <i class="fa-brands fa-github"></i>
+                        <a href="https://github.com/Virender-45" target="_blank"> View my projects on GitHub</a>
+                    </div>
+                    <div class="det">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <a href="www.linkedin.com/in/virender-45-singh" target="_blank"> Connect with me on LinkedIn</a>
+                    </div>
+                    <div class="det">
+                        <i class="fa-solid fa-map-pin"></i>
+                        <p> India | Open to Remote</p>
+                    </div>
+                </div>
+                <div class="experience">
+                    <div class="main-header">
+                        <span class="star"></span>
+                        <h2>Experience</h2>
+                    </div>
+                    <div class="ex-info">
+                        <div class="ex-time">
+                            <p>Software Development and Designing / Junior Software developer</p>
+                            <p>08/2024 - 02/2025</p>
+                        </div>
+                        <div class="ex-points">
+                            <p>Oxeen IT Pro Solutions Limited, Panchkula</p>
+                            <p>+ Completed an internship in web development and software testing.</p>
+                            <p>+ Worked with HTML, CSS, Bootstrap, WordPress, and basic PHP.</p>
+                            <p>+ Gained experience in real-world projects and professional workflows.</p>
+                            <p>+ Improved problem-solving skills and attention to code quality.</p>
+                            <p>+ Followed industry best practices for development and testing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section> <!--Education Section-->
+        <div class="container">
+            <div class="education">
+                <div class="main-header">
+                    <span class="star"></span>
+                    <h2>Education</h2>
+                </div>
+                <div class=""></div>
+            </div>
+        </div>
+    </section>
+
+    <section> <!--Skill, interests Section-->
+
+    </section>
+
+    <section class="features">
+        <div class="features-container">
+
+            <div class="feature-card">
+                <div class="icon">🖥️</div>
+                <h3>Responsive Design Layouts</h3>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">&lt;/&gt;</div>
+                <h3>Professional and Clean Code</h3>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">🎨</div>
+                <h3>Modern and Creative Design</h3>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">⚡</div>
+                <h3>Smooth Scrolling and Animation</h3>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">B</div>
+                <h3>Built with Bootstrap</h3>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">⚙️</div>
+                <h3>Working Contact Form</h3>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">B</div>
+                <h3>Built with Bootstrap</h3>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">⚙️</div>
+                <h3>Working Contact Form</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <h2>Contact Me</h2>
+        <p>Have a project or opportunity? Send me a message 👇</p>
+
+        <form id="contactForm">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Subject</label>
+                <input type="text" id="subject" placeholder="Project / Job / Question">
+            </div>
+
+            <div class="input-group">
+                <label>Your Message</label>
+                <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+            </div>
+
+            <button type="submit">Send Message</button>
+            <p id="formMsg"></p>
+
         </form>
-    </div>
-    <div class="container">
-        <table>
-            <thead>
-                <th>Name</th>
-                <th>Roll No</th>
-                <th>Course</th>
-                <th>DOB </th>
-                <th>Gender</th>
-                <th>Actions</th>
-            </thead>
-            <tbody id="tableId"></tbody>
-        </table>
-    </div>
+    </section>
 
 
+    <footer>
 
-    <script>
 
-        let selectedRow = null;
+    </footer>
 
-        function addData() {
 
-            let name = document.getElementById("name").value;
-            let roll = document.getElementById("roll").value;
-            let confirmRoll = document.getElementById("confirmRoll").value;
-            let course = document.getElementById("course").value;
-            let dob = document.getElementById("dob").value;
-            let genderRadio = document.querySelector('input[name="gender"]:checked');
-
-            if (name == "" || roll == "" || confirmRoll == "" || dob == "") {
-                alert("Please fill all fields");
-                return false;
-            }
-
-            if (roll !== confirmRoll) {
-                alert("Roll numbers do not match!");
-                return false;
-            }
-
-            if (genderRadio == null) {
-                alert("Please select gender");
-                return false;
-            }
-
-            let gender = genderRadio.value;
-            let table = document.getElementById("tableId");
-
-            for (let i = 0; i < table.rows.length; i++) {
-                let existingRoll = table.rows[i].cells[1].innerHTML;
-
-                if (selectedRow == table.rows[i]) continue;
-
-                if (existingRoll === roll) {
-                    alert("This Roll Number already exists!");
-                    return false;
-                }
-            }
-            // to update
-            if (selectedRow != null) {
-                selectedRow.cells[0].innerHTML = name;
-                selectedRow.cells[1].innerHTML = roll;
-                selectedRow.cells[2].innerHTML = course;
-                selectedRow.cells[3].innerHTML = dob;
-                selectedRow.cells[4].innerHTML = gender;
-                selectedRow = null;
-            }
-            // to add
-            else {
-                let row = table.insertRow();
-                row.insertCell(0).innerHTML = name;
-                row.insertCell(1).innerHTML = roll;
-                row.insertCell(2).innerHTML = course;
-                row.insertCell(3).innerHTML = dob;
-                row.insertCell(4).innerHTML = gender;
-
-                row.insertCell(5).innerHTML =
-                    `<button onclick="editRow(this)">Edit</button>
-             <button onclick="deleteRow(this)">Delete</button>`;
-            }
-
-            document.getElementById("formTitle").innerText = "Add Data";
-            document.getElementById("submitBtn").innerText = "Add";
-
-            document.querySelector("form").reset();
-            return false;
-        }
-
-        function deleteRow(btn) {
-            let row = btn.parentNode.parentNode;
-            row.remove();
-        }
-
-        function editRow(btn) {
-            selectedRow = btn.parentNode.parentNode;
-
-            document.getElementById("name").value = selectedRow.cells[0].innerHTML;
-            document.getElementById("roll").value = selectedRow.cells[1].innerHTML;
-            document.getElementById("confirmRoll").value = selectedRow.cells[1].innerHTML;
-            document.getElementById("course").value = selectedRow.cells[2].innerHTML;
-            document.getElementById("dob").value = selectedRow.cells[3].innerHTML;
-
-            let genderValue = selectedRow.cells[4].innerHTML;
-            document.querySelector(`input[name="gender"][value="${genderValue}"]`).checked = true;
-
-            document.getElementById("formTitle").innerText = "Edit Data";
-
-            document.getElementById("submitBtn").innerText = "Save";
-        }
-
-    </script>
+    <script src="js/script.js"></script>
 </body>
 
 </html>
