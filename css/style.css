@@ -1,23 +1,6 @@
-/* ============================================================
-   CSS VARIABLES — Purple Theme
-   ============================================================ */
-:root {
-    --primary: #6c35a8;
-    --primary-dark: #4e1f80;
-    --primary-light: #9b6fd4;
-    --accent: #c084fc;
-    --accent-soft: #f3e8ff;
-    --bg: #faf7ff;
-    --bg-card: #ffffff;
-    --bg-section: #f3eaff;
-    --text-head: #1a0a2e;
-    --text-body: #3d2b5a;
-    --text-muted: #8a6fb0;
-    --border: rgba(108, 53, 168, 0.15);
-    --shadow: 0 8px 32px rgba(108, 53, 168, 0.12);
-    --shadow-hover: 0 16px 48px rgba(108, 53, 168, 0.22);
-    --radius: 14px;
-    --header-h: 68px;
+:root{
+  --radius: 14px;
+  --header-h: 68px;
 }
 
 /* ============================================================
@@ -223,7 +206,7 @@ h4 {
     left: 0;
     width: 100%;
     height: 130px;
-    background: linear-gradient(to top, rgba(108, 53, 168, 0.7), transparent);
+    background: var(--hero-img-after);
     z-index: 3;
 }
 
@@ -598,6 +581,10 @@ form {
     flex: 1;
 }
 
+form#contactForm {
+    width: 100%;
+}
+
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -818,7 +805,6 @@ button[type="submit"]:hover {
         padding: 48px 0;
     }
 
-    /* Hero */
     .hero {
         gap: 28px;
     }
@@ -836,12 +822,10 @@ button[type="submit"]:hover {
         font-size: 3rem;
     }
 
-    /* Nav */
     .nav {
         gap: 20px;
     }
 
-    /* Details section */
     .details1-section {
         gap: 36px;
     }
@@ -850,7 +834,6 @@ button[type="submit"]:hover {
         width: 40%;
     }
 
-    /* Education + Skills */
     .edu-skills-row {
         gap: 36px;
     }
@@ -859,7 +842,6 @@ button[type="submit"]:hover {
         width: 50%;
     }
 
-    /* Contact form */
     .contact-form-wrapper {
         gap: 40px;
         padding: 36px;
@@ -869,7 +851,6 @@ button[type="submit"]:hover {
         width: 36%;
     }
 
-    /* Features grid: 2 columns */
     .features-container {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -888,12 +869,10 @@ button[type="submit"]:hover {
         padding: 40px 0;
     }
 
-    /* ---- HEADER / NAV ---- */
     .hamburger {
         display: flex;
     }
 
-    /* Drawer slides in from the right */
     .nav {
         position: fixed;
         top: var(--header-h);
@@ -922,7 +901,6 @@ button[type="submit"]:hover {
         pointer-events: all;
     }
 
-    /* Each link slides in from the right, one by one */
     .nav a {
         font-size: 1.25rem;
         font-weight: 600;
@@ -944,31 +922,13 @@ button[type="submit"]:hover {
         transform: translateX(0);
     }
 
-    .nav.open a:nth-child(1) {
-        transition-delay: 0.10s;
-    }
+    .nav.open a:nth-child(1) { transition-delay: 0.10s; }
+    .nav.open a:nth-child(2) { transition-delay: 0.17s; }
+    .nav.open a:nth-child(3) { transition-delay: 0.24s; }
+    .nav.open a:nth-child(4) { transition-delay: 0.31s; }
+    .nav.open a:nth-child(5) { transition-delay: 0.38s; }
+    .nav.open a:nth-child(6) { transition-delay: 0.45s; }
 
-    .nav.open a:nth-child(2) {
-        transition-delay: 0.17s;
-    }
-
-    .nav.open a:nth-child(3) {
-        transition-delay: 0.24s;
-    }
-
-    .nav.open a:nth-child(4) {
-        transition-delay: 0.31s;
-    }
-
-    .nav.open a:nth-child(5) {
-        transition-delay: 0.38s;
-    }
-
-    .nav.open a:nth-child(6) {
-        transition-delay: 0.45s;
-    }
-
-    /* ---- HERO ---- */
     .hero {
         flex-direction: column;
         align-items: center;
@@ -1006,7 +966,6 @@ button[type="submit"]:hover {
         margin-right: auto;
     }
 
-    /* ---- CONTACT + EXPERIENCE ---- */
     .details1-section {
         flex-direction: column;
         gap: 40px;
@@ -1029,7 +988,6 @@ button[type="submit"]:hover {
         width: 100%;
     }
 
-    /* ---- EDUCATION + SKILLS ---- */
     .edu-skills-row {
         flex-direction: column;
         gap: 40px;
@@ -1043,7 +1001,6 @@ button[type="submit"]:hover {
         width: 100%;
     }
 
-    /* ---- FEATURES ---- */
     .features-container {
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
@@ -1053,7 +1010,6 @@ button[type="submit"]:hover {
         padding: 28px 16px;
     }
 
-    /* ---- CONTACT FORM ---- */
     .contact-form-wrapper {
         flex-direction: column;
         gap: 32px;
@@ -1069,9 +1025,20 @@ button[type="submit"]:hover {
         gap: 0;
     }
 
-    /* ---- FOOTER ---- */
     .footer-nav {
         gap: 16px;
+    }
+
+    /* Theme buttons: smaller on mobile */
+    .themeButtons {
+        bottom: 16px;
+        left: 16px;
+        gap: 6px;
+    }
+
+    .themeButtons button {
+        padding: 6px 14px;
+        font-size: 0.75rem;
     }
 }
 
@@ -1089,12 +1056,10 @@ button[type="submit"]:hover {
         padding: 32px 0;
     }
 
-    /* Header */
     .logo {
         font-size: 1.5rem;
     }
 
-    /* Hero */
     .hero-image {
         width: 180px;
         height: 240px;
@@ -1128,13 +1093,11 @@ button[type="submit"]:hover {
         font-size: 0.92rem;
     }
 
-    /* Section headers */
     .main-header h2,
     .section-title h2 {
         font-size: 1.4rem;
     }
 
-    /* Contact details */
     .det {
         font-size: 0.88rem;
     }
@@ -1144,7 +1107,6 @@ button[type="submit"]:hover {
         font-size: 0.88rem;
     }
 
-    /* Experience */
     .ex-role {
         font-size: 0.88rem;
     }
@@ -1153,7 +1115,6 @@ button[type="submit"]:hover {
         font-size: 0.88rem;
     }
 
-    /* Education */
     .edu-time {
         width: 72px;
     }
@@ -1170,12 +1131,10 @@ button[type="submit"]:hover {
         font-size: 0.82rem;
     }
 
-    /* Skills */
     .skill-label {
         font-size: 0.85rem;
     }
 
-    /* Features: 1 column on small phones */
     .features-container {
         grid-template-columns: 1fr;
     }
@@ -1198,7 +1157,6 @@ button[type="submit"]:hover {
         font-size: 0.84rem;
     }
 
-    /* Contact form */
     .contact-form-wrapper {
         padding: 22px 16px;
         border-radius: 14px;
@@ -1219,7 +1177,6 @@ button[type="submit"]:hover {
         padding: 12px;
     }
 
-    /* Footer */
     .footer-nav {
         gap: 12px;
     }
@@ -1237,7 +1194,6 @@ button[type="submit"]:hover {
    DYNAMIC FEATURES CSS
    ============================================================ */
 
-/* --- Typing cursor --- */
 .typing-cursor::after {
     content: '|';
     display: inline-block;
@@ -1248,18 +1204,10 @@ button[type="submit"]:hover {
 }
 
 @keyframes blink {
-
-    0%,
-    100% {
-        opacity: 1;
-    }
-
-    50% {
-        opacity: 0;
-    }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
 }
 
-/* --- Scroll animations --- */
 .scroll-hidden {
     opacity: 0;
     transform: translateY(28px);
@@ -1271,62 +1219,21 @@ button[type="submit"]:hover {
     transform: translateY(0);
 }
 
-/* Stagger feature cards */
-.feature-card:nth-child(1) {
-    transition-delay: 0.05s;
-}
+.feature-card:nth-child(1) { transition-delay: 0.05s; }
+.feature-card:nth-child(2) { transition-delay: 0.10s; }
+.feature-card:nth-child(3) { transition-delay: 0.15s; }
+.feature-card:nth-child(4) { transition-delay: 0.20s; }
+.feature-card:nth-child(5) { transition-delay: 0.25s; }
+.feature-card:nth-child(6) { transition-delay: 0.30s; }
+.feature-card:nth-child(7) { transition-delay: 0.35s; }
+.feature-card:nth-child(8) { transition-delay: 0.40s; }
 
-.feature-card:nth-child(2) {
-    transition-delay: 0.10s;
-}
-
-.feature-card:nth-child(3) {
-    transition-delay: 0.15s;
-}
-
-.feature-card:nth-child(4) {
-    transition-delay: 0.20s;
-}
-
-.feature-card:nth-child(5) {
-    transition-delay: 0.25s;
-}
-
-.feature-card:nth-child(6) {
-    transition-delay: 0.30s;
-}
-
-.feature-card:nth-child(7) {
-    transition-delay: 0.35s;
-}
-
-.feature-card:nth-child(8) {
-    transition-delay: 0.40s;
-}
-
-/* --- Shake animation for invalid form fields --- */
 @keyframes shake {
-
-    0%,
-    100% {
-        transform: translateX(0);
-    }
-
-    20% {
-        transform: translateX(-7px);
-    }
-
-    40% {
-        transform: translateX(7px);
-    }
-
-    60% {
-        transform: translateX(-4px);
-    }
-
-    80% {
-        transform: translateX(4px);
-    }
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
 }
 
 .shake {
@@ -1334,7 +1241,6 @@ button[type="submit"]:hover {
     border-color: #e53e3e !important;
 }
 
-/* --- Form message styling --- */
 .form-msg {
     margin-top: 12px;
     font-size: 0.9rem;
@@ -1357,7 +1263,6 @@ button[type="submit"]:hover {
     border: 1px solid #feb2b2;
 }
 
-/* --- Character counter --- */
 #charCounter {
     text-align: right;
     font-size: 0.78rem;
@@ -1367,7 +1272,6 @@ button[type="submit"]:hover {
     transition: color 0.2s;
 }
 
-/* --- Active nav link --- */
 .nav a.nav-active {
     color: var(--primary) !important;
 }
@@ -1376,7 +1280,6 @@ button[type="submit"]:hover {
     width: 100% !important;
 }
 
-/* --- Scroll-to-top button --- */
 #scrollTopBtn {
     position: fixed;
     bottom: 28px;
@@ -1411,7 +1314,6 @@ button[type="submit"]:hover {
     box-shadow: 0 8px 24px rgba(108, 53, 168, 0.45);
 }
 
-/* --- Dark mode toggle button --- */
 #darkModeBtn {
     position: fixed;
     bottom: 28px;
@@ -1506,4 +1408,100 @@ body.dark #darkModeBtn {
     background: #1a1028;
     color: var(--accent);
     border-color: var(--border);
+}
+
+/* ============================================================
+   THEME BUTTONS — fixed bottom-left corner  ← FIX
+   ============================================================ */
+.themeButtons {
+    position: fixed;
+    bottom: 28px;
+    left: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 999;
+}
+
+.themeButtons button {
+    padding: 8px 18px;
+    border-radius: 22px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+.themeButtons button:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+/* ============================================================
+   NEON THEME — header & footer colour fixes  ← FIX
+   ============================================================ */
+body.theme-neon .site-header {
+    background: rgba(15, 8, 32, 0.92) !important;
+}
+
+body.theme-neon .site-footer {
+    background: #08040f !important;
+}
+
+body.theme-neon .nav {
+    background: rgba(15, 8, 32, 0.98) !important;
+    border-left-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.theme-neon .nav a {
+    color: #ffffff !important;
+}
+
+body.theme-neon .hamburger span {
+    background: #ff2e88 !important;
+}
+
+body.theme-neon .feature-card {
+    background: linear-gradient(145deg, #17102f 0%, #1a1035 60%, #130a28 100%);
+}
+
+/* ── FEATURE CARD LINKS ── */
+a.feature-card {
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+a.feature-card h3,
+a.feature-card p {
+    color: inherit;
+}
+
+a.feature-card::after {
+    content: 'View Details →';
+    display: block;
+    margin-top: 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--primary);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.25s, transform 0.25s;
+}
+
+a.feature-card:hover::after {
+    opacity: 1;
+    transform: translateY(0);
 }

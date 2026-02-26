@@ -1,15 +1,5 @@
 /* ================================================================
    PORTFOLIO — script.js
-   Features:
-   1. Hamburger menu
-   2. Contact form validation
-   3. Typing effect (hero role)
-   4. Scroll-triggered section animations
-   5. Animated skill bars on scroll
-   6. Active nav link on scroll
-   7. Scroll-to-top button
-   8. Live textarea character counter
-   9. Dark mode toggle
    ================================================================ */
 
 /* ----------------------------------------------------------------
@@ -126,7 +116,6 @@ function typeRole() {
     setTimeout(typeRole, delay);
 }
 
-// Add blinking cursor via CSS class, then start
 if (roleEl) {
     roleEl.classList.add('typing-cursor');
     setTimeout(typeRole, 800);
@@ -163,7 +152,6 @@ const skillObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             const fill = entry.target;
-            // Animate from 0 to the saved target width
             fill.style.width = '0%';
             requestAnimationFrame(() => {
                 requestAnimationFrame(() => {
@@ -175,9 +163,7 @@ const skillObserver = new IntersectionObserver((entries) => {
     });
 }, { threshold: 0.2 });
 
-// Save target widths from inline style BEFORE any CSS can override them
 skillFills.forEach(fill => {
-    // Read the inline width set in HTML (e.g. "90%")
     const inlineWidth = fill.getAttribute('style').match(/width\s*:\s*([^;]+)/);
     fill.dataset.width = inlineWidth ? inlineWidth[1].trim() : '0%';
     fill.style.width = '0%';
@@ -208,21 +194,20 @@ sections.forEach(sec => navObserver.observe(sec));
 
 
 /* ----------------------------------------------------------------
-   7. SCROLL-TO-TOP BUTTON
+   7. SCROLL-TO-TOP BUTTON  (inline in HTML via script.js)
    ---------------------------------------------------------------- */
-const topBtn = document.createElement('button');
-topBtn.id = 'scrollTopBtn';
-topBtn.innerHTML = '<i class="fa-solid fa-arrow-up"></i>';
-topBtn.title = 'Back to top';
-document.body.appendChild(topBtn);
-
+// (button added via HTML if present — logic handled by scroll event)
 window.addEventListener('scroll', () => {
-    topBtn.classList.toggle('visible', window.scrollY > 400);
+    const btn = document.getElementById('scrollTopBtn');
+    if (btn) {
+        btn.classList.toggle('visible', window.scrollY > 400);
+    }
 });
 
-topBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
 
 
 /* ----------------------------------------------------------------
@@ -253,24 +238,89 @@ function updateCharCount(len) {
 
 
 /* ----------------------------------------------------------------
-   9. DARK MODE TOGGLE
+   9. THEME SWITCHER  ← UPDATED: adds body class for neon fix
    ---------------------------------------------------------------- */
-const darkBtn = document.createElement('button');
-darkBtn.id = 'darkModeBtn';
-darkBtn.title = 'Toggle dark mode';
-darkBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
-document.body.appendChild(darkBtn);
+const themes = {
 
-// Restore saved preference
-if (localStorage.getItem('darkMode') === 'true') {
-    document.body.classList.add('dark');
-    darkBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    purple: {
+        "--primary": "#6c35a8",
+        "--primary-dark": "#4e1f80",
+        "--primary-light": "#9b6fd4",
+        "--accent": "#c084fc",
+        "--accent-soft": "#f3e8ff",
+        "--bg": "#faf7ff",
+        "--bg-card": "#ffffff",
+        "--bg-section": "#f3eaff",
+        "--text-head": "#1a0a2e",
+        "--text-body": "#3d2b5a",
+        "--text-muted": "#8a6fb0",
+        "--border": "rgba(108, 53, 168, 0.15)",
+        "--shadow": "0 8px 32px rgba(108, 53, 168, 0.12)",
+        "--shadow-hover": "0 16px 48px rgba(108, 53, 168, 0.22)",
+        "--hero-img-after": "linear-gradient(to top, rgba(108,53,168,0.55), transparent)"
+    },
+
+    saffron: {
+        "--primary": "#ff7a00",
+        "--primary-dark": "#cc5f00",
+        "--primary-light": "#ffb266",
+        "--accent": "#ff9933",
+        "--accent-soft": "#fff2e6",
+        "--bg": "#fff9f2",
+        "--bg-card": "#ffffff",
+        "--bg-section": "#fff2e6",
+        "--text-head": "#2b1300",
+        "--text-body": "#5a3a1a",
+        "--text-muted": "#a67c52",
+        "--border": "rgba(255,122,0,0.18)",
+        "--shadow": "0 8px 32px rgba(255,122,0,0.15)",
+        "--shadow-hover": "0 16px 48px rgba(255,122,0,0.28)",
+        "--hero-img-after": "linear-gradient(to top, rgba(255,122,0,0.55), transparent)"
+    },
+
+    neon: {
+        "--primary": "#ff2e88",
+        "--primary-dark": "#c6005c",
+        "--primary-light": "#ff7bb8",
+        "--accent": "#00e5ff",
+        "--bg": "#0f0820",
+        "--bg-card": "#17102f",
+        "--bg-section": "#120a26",
+        "--text-head": "#ffffff",
+        "--text-body": "#d6d2ff",
+        "--text-muted": "#8f88c7",
+        "--border": "rgba(255,255,255,0.08)",
+        "--shadow": "0 8px 32px rgba(255,46,136,0.25)",
+        "--shadow-hover": "0 16px 48px rgba(0,229,255,0.35)",
+        "--hero-img-after": "linear-gradient(to top, rgba(255,46,136,0.55), rgba(106,92,255,0.35), transparent)"
+    }
+
+};
+
+function setTheme(themeName) {
+    const theme = themes[themeName];
+    const root = document.documentElement;
+
+    Object.keys(theme).forEach(key => {
+        root.style.setProperty(key, theme[key]);
+    });
+
+    // Add body class so neon-specific CSS overrides fire (header/footer bg fix)
+    document.body.classList.remove('theme-purple', 'theme-saffron', 'theme-neon');
+    document.body.classList.add('theme-' + themeName);
+
+    localStorage.setItem("theme", themeName);
 }
 
-darkBtn.addEventListener('click', () => {
-    const isDark = document.body.classList.toggle('dark');
-    darkBtn.innerHTML = isDark
-        ? '<i class="fa-solid fa-sun"></i>'
-        : '<i class="fa-solid fa-moon"></i>';
-    localStorage.setItem('darkMode', isDark);
-});
+window.onload = () => {
+    const savedTheme = localStorage.getItem("theme") || "saffron";
+    setTheme(savedTheme);
+};
+
+const themeOrder = ["purple", "saffron", "neon"];
+
+function toggleTheme() {
+    let current = localStorage.getItem("theme") || "saffron";
+    let nextIndex = (themeOrder.indexOf(current) + 1) % themeOrder.length;
+    setTheme(themeOrder[nextIndex]);
+}
