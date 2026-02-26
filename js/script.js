@@ -10,7 +10,7 @@
 /* ----------------------------------------------------------------
    2. CONTACT FORM VALIDATION
    ---------------------------------------------------------------- */
-document.getElementById("contactForm").addEventListener("submit", function (e) {
+document.getElementById("contactForm").addEventListener("submit", async function (e) {
     e.preventDefault();
 
     const name = document.getElementById("name").value.trim();
@@ -38,13 +38,27 @@ document.getElementById("contactForm").addEventListener("submit", function (e) {
     btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
     btn.disabled = true;
 
-    setTimeout(() => {
-        showFormMsg(msg, "✅ Message sent successfully! I'll get back to you soon.", "success");
-        this.reset();
-        updateCharCount(0);
+    try {
+        const response = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, subject: document.getElementById('subject').value.trim(), message })
+        });
+        const data = await response.json();
+
+        if (data.success) {
+            showFormMsg(msg, "✅ Message sent successfully! I'll get back to you soon.", "success");
+            this.reset();
+            updateCharCount(0);
+        } else {
+            showFormMsg(msg, "⚠ " + data.message, "error");
+        }
+    } catch (err) {
+        showFormMsg(msg, "⚠ Could not send message. Please try again.", "error");
+    } finally {
         btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
         btn.disabled = false;
-    }, 1500);
+    }
 });
 
 function showFormMsg(el, text, type) {
