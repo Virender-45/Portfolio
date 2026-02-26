@@ -1,49 +1,22 @@
+// Load environment variables
+require('dotenv').config();
+
 const express = require('express');
 const mongoose = require('mongoose');
 const path = require('path');
 const os = require('os');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
+const MONGO_URI = process.env.MONGO_URI;
+const SECRET_KEY = process.env.SECRET_KEY;
 
-
-const { MongoClient, ServerApiVersion } = require('mongodb');
-const MONGO_URI = "mongodb+srv://virender_45:Virender@123@cluster0.wthtouh.mongodb.net/?appName=Cluster0";
-
-// // Create a MongoClient with a MongoClientOptions object to set the Stable API version
-// const client = new MongoClient(uri, {
-//     serverApi: {
-//         version: ServerApiVersion.v1,
-//         strict: true,
-//         deprecationErrors: true,
-//     }
-// });
-
-// async function run() {
-//     try {
-//         // Connect the client to the server	(optional starting in v4.7)
-//         await client.connect();
-//         // Send a ping to confirm a successful connection
-//         await client.db("admin").command({ ping: 1 });
-//         console.log("Pinged your deployment. You successfully connected to MongoDB!");
-//     } finally {
-//         // Ensures that the client will close when you finish/error
-//         await client.close();
-//     }
-// }
-// run().catch(console.dir);
-
-
-
-
-
-
-// ── Middleware ──
+// ───────────────── Middleware ─────────────────
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname)));
 
-// ── MongoDB Schema ──
+// ───────────────── MongoDB Schema ─────────────────
 const contactSchema = new mongoose.Schema({
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, trim: true },
@@ -55,23 +28,22 @@ const contactSchema = new mongoose.Schema({
 
 const Contact = mongoose.model('Contact', contactSchema);
 
-// ── API: Submit contact form ──
+// ───────────────── API: Submit contact form ─────────────────
 app.post('/api/contact', async (req, res) => {
     try {
         const { name, email, subject, message } = req.body;
 
-        // Basic validation
-        if (!name || name.trim().length < 3) {
+        // Validation
+        if (!name || name.trim().length < 3)
             return res.status(400).json({ success: false, message: 'Name must be at least 3 characters.' });
-        }
-        if (!email || !email.includes('@')) {
-            return res.status(400).json({ success: false, message: 'Invalid email address.' });
-        }
-        if (!message || message.trim().length < 10) {
-            return res.status(400).json({ success: false, message: 'Message must be at least 10 characters.' });
-        }
 
-        // Save to database
+        if (!email || !email.includes('@'))
+            return res.status(400).json({ success: false, message: 'Invalid email address.' });
+
+        if (!message || message.trim().length < 10)
+            return res.status(400).json({ success: false, message: 'Message must be at least 10 characters.' });
+
+        // Save to MongoDB
         const entry = new Contact({
             name: name.trim(),
             email: email.trim(),
@@ -82,7 +54,10 @@ app.post('/api/contact', async (req, res) => {
 
         await entry.save();
 
-        res.status(201).json({ success: true, message: 'Message received! I will get back to you soon.' });
+        res.status(201).json({
+            success: true,
+            message: 'Message received! I will get back to you soon.'
+        });
 
     } catch (err) {
         console.error('Contact save error:', err);
@@ -90,12 +65,11 @@ app.post('/api/contact', async (req, res) => {
     }
 });
 
-// ── API: View all submissions (password protected) ──
+// ───────────────── API: View messages (Protected) ─────────────────
 app.get('/api/messages', async (req, res) => {
     const { key } = req.query;
 
-    // Change this to your own secret key
-    if (key !== 'virender2025') {
+    if (key !== SECRET_KEY) {
         return res.status(401).json({ success: false, message: 'Unauthorised.' });
     }
 
@@ -107,12 +81,12 @@ app.get('/api/messages', async (req, res) => {
     }
 });
 
-// ── Fallback: serve index.html ──
+// ───────────────── Fallback route ─────────────────
 app.get('/{*path}', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-// ── Connect to MongoDB then start server ──
+// ───────────────── Helper: Get Local IP ─────────────────
 function getLocalIP() {
     const interfaces = os.networkInterfaces();
     for (const name of Object.keys(interfaces)) {
@@ -123,15 +97,18 @@ function getLocalIP() {
     return 'localhost';
 }
 
+// ───────────────── Connect MongoDB & Start Server ─────────────────
 mongoose.connect(MONGO_URI)
     .then(() => {
         console.log('\n✅ Connected to MongoDB Atlas');
+
         app.listen(PORT, '0.0.0.0', () => {
             const ip = getLocalIP();
             console.log(`\n🚀 Portfolio running!\n`);
             console.log(`💻 Desktop  →  http://localhost:${PORT}`);
             console.log(`📱 Phone    →  http://${ip}:${PORT}`);
-            console.log(`\n📬 View messages → http://localhost:${PORT}/api/messages?key=virender2025\n`);
+            // console.log(`\n📬 View messages → http://localhost:${PORT}/api/messages?key=${SECRET_KEY}\n`);
+            console.log(`\n📬 View messages → http://localhost:3000/messages.html\n`);
         });
     })
     .catch(err => {
