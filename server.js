@@ -1,31 +1,35 @@
-const http = require("http");
-const fs = require("fs");
-const path = require("path");
+const express = require('express');
+const path = require('path');
+const os = require('os');
 
-const server = http.createServer((req, res) => {
+const app = express();
+const PORT = 3000;
 
-    let filePath = "./" + (req.url === "/" ? "index.html" : req.url);
+// Serve everything in the root folder as static files
+app.use(express.static(path.join(__dirname)));
 
-    const extname = path.extname(filePath);
-
-    let contentType = "text/html";
-
-    if (extname === ".css") {
-        contentType = "text/css";
-    }
-
-    fs.readFile(filePath, (err, content) => {
-        if (err) {
-            res.writeHead(404);
-            res.end("404 - File Not Found");
-        } else {
-            res.writeHead(200, { "Content-Type": contentType });
-            res.end(content);
-        }
-    });
-
+// Fallback: any unknown route → send index.html
+app.get('/{*path}', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-server.listen(3000, () => {
-    console.log("Server running at http://localhost:3000");
+// Auto-detect local IP address
+function getLocalIP() {
+    const interfaces = os.networkInterfaces();
+    for (const name of Object.keys(interfaces)) {
+        for (const iface of interfaces[name]) {
+            if (iface.family === 'IPv4' && !iface.internal) {
+                return iface.address;
+            }
+        }
+    }
+    return 'localhost';
+}
+
+app.listen(PORT, '0.0.0.0', () => {
+    const ip = getLocalIP();
+    console.log(`\n✅ Portfolio is running!\n`);
+    console.log(`💻 Desktop  →  http://localhost:${PORT}`);
+    console.log(`📱 Phone    →  http://${ip}:${PORT}`);
+    console.log(`\n(Make sure your phone is on the same Wi-Fi)\n`);
 });

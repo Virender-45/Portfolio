@@ -29,14 +29,8 @@
                 <a href="#features">What I Do</a>
                 <a href="#contact">Contact</a>
             </nav>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
         </div>
     </header>
-
-    <!-- Mobile nav backdrop -->
-    <div class="nav-backdrop" id="navBackdrop"></div>
 
     <!-- ===== HERO ===== -->
     <section id="about">
@@ -262,47 +256,55 @@
                 <h2>What I Do</h2>
             </div>
             <div class="features-container">
-                <div class="feature-card">
+
+                <a href="pages/frontend-development.html" class="feature-card">
                     <div class="icon">🌐</div>
                     <h3>Frontend Development</h3>
                     <p>Building responsive UIs with HTML, CSS, Bootstrap & JavaScript that work on all screen sizes.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+
+                <a href="pages/clean-code.html" class="feature-card">
                     <div class="icon">&lt;/&gt;</div>
                     <h3>Clean Code Practices</h3>
                     <p>Writing readable, maintainable, and well-structured code following industry standards.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+
+                <a href="pages/database-management.html" class="feature-card">
                     <div class="icon">🗄️</div>
                     <h3>Database Management</h3>
                     <p>Designing and querying relational databases using MySQL and SQL for efficient data storage.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+
+                <a href="pages/cpp-programming.html" class="feature-card">
                     <div class="icon">⚙️</div>
                     <h3>C++ Programming</h3>
                     <p>Building efficient programs using C++ — from data structures and algorithms to OOP concepts.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+
+                <a href="pages/version-control.html" class="feature-card">
                     <div class="icon">🔗</div>
                     <h3>Version Control with Git</h3>
                     <p>Managing codebases with Git & GitHub — branching, merging, and collaborating on projects.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+
+                <a href="pages/software-testing.html" class="feature-card">
                     <div class="icon">🧪</div>
                     <h3>Software Testing</h3>
                     <p>Hands-on experience with manual testing, bug tracking, and quality assurance workflows.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+
+                <a href="pages/responsive-design.html" class="feature-card">
                     <div class="icon">📱</div>
                     <h3>Responsive Web Design</h3>
                     <p>Creating mobile-first layouts using Flexbox, CSS Grid, and Bootstrap breakpoints.</p>
-                </div>
-                <div class="feature-card">
+                </a>
+
+                <a href="pages/fast-learner.html" class="feature-card">
                     <div class="icon">🚀</div>
                     <h3>Fast Learner & Problem Solver</h3>
-                    <p>Continuously learning new technologies and applying them to real-world challenges effectively.
-                    </p>
-                </div>
+                    <p>Continuously learning new technologies and applying them to real-world challenges effectively.</p>
+                </a>
+
             </div>
         </div>
     </section>
@@ -352,11 +354,14 @@
     </section>
 
 
-    <div class="themeButtons">
+    <!-- <div class="themeButtons">
         <button onclick="setTheme('purple')">Purple</button>
         <button onclick="setTheme('saffron')">Saffron</button>
         <button onclick="setTheme('neon')">Neon</button>
+        <button onclick="toggleTheme()">Switch Theme 🎨</button>
+    </div> -->
 
+    <div class="themeButtons">
         <button onclick="toggleTheme()">Switch Theme 🎨</button>
     </div>
 

@@ -3,33 +3,8 @@
    ================================================================ */
 
 /* ----------------------------------------------------------------
-   1. HAMBURGER MENU
+   1. HAMBURGER MENU — removed (nav hidden on mobile/tablet)
    ---------------------------------------------------------------- */
-const hamburger = document.getElementById('hamburger');
-const mainNav = document.getElementById('mainNav');
-const backdrop = document.getElementById('navBackdrop');
-
-function openMenu() {
-    hamburger.classList.add('open');
-    mainNav.classList.add('open');
-    backdrop.style.display = 'block';
-    requestAnimationFrame(() => backdrop.classList.add('open'));
-    document.body.style.overflow = 'hidden';
-}
-
-function closeMenu() {
-    hamburger.classList.remove('open');
-    mainNav.classList.remove('open');
-    backdrop.classList.remove('open');
-    document.body.style.overflow = '';
-    setTimeout(() => { backdrop.style.display = 'none'; }, 400);
-}
-
-hamburger.addEventListener('click', () => {
-    mainNav.classList.contains('open') ? closeMenu() : openMenu();
-});
-backdrop.addEventListener('click', closeMenu);
-mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
 
 /* ----------------------------------------------------------------
