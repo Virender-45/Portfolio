@@ -107,8 +107,8 @@ mongoose.connect(MONGO_URI)
             console.log(`\n🚀 Portfolio running!\n`);
             console.log(`💻 Desktop  →  http://localhost:${PORT}`);
             console.log(`📱 Phone    →  http://${ip}:${PORT}`);
-            // console.log(`\n📬 View messages → http://localhost:${PORT}/api/messages?key=${SECRET_KEY}\n`);
-            console.log(`\n📬 View messages → http://localhost:3000/messages.html\n`);
+            console.log(`\n📬 View messages → http://localhost:${PORT}/api/messages?key=${SECRET_KEY}\n`);
+            // console.log(`\n📬 View messages → http://localhost:3000/messages.html\n`);
         });
     })
     .catch(err => {
